@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: arbitrage-scanner
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node src/improvedUltraCompetitiveScanner.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: POLYGON_RPC
+        value: https://polygon-mainnet.g.alchemy.com/v2/pGaOrG3j0JBy2bz-IMia6aWtTO2MSarM
+      - key: MIN_PROFIT_USD
+        value: 0.50
+      - key: MAX_GAS_COST_USD
+        value: 0.20

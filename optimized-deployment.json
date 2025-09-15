@@ -1,0 +1,16 @@
+{
+  "contractAddress": "0x1E3fD4Af1181C84F587DB43a3E455f3359De2C58",
+  "deployer": "0x6941B361cF78896A0d753A9aDB5178a3d4fb90C0",
+  "network": "polygon",
+  "timestamp": "2025-07-28T09:15:32.685Z",
+  "gasUsed": "53000",
+  "transactionHash": "0x2c7f967e13ab926fbe74081a1f22600aeafe02ff31ed3f2fccc456677781201d",
+  "contractType": "OptimizedArbitrage",
+  "features": [
+    "Gas optimized",
+    "MEV protection",
+    "Slippage protection",
+    "5 DEX support",
+    "Emergency stop"
+  ]
+}

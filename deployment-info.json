@@ -1,0 +1,21 @@
+{
+  "contractAddress": "0xb59C6112d62cd07C2E8B35920C737d24B0993520",
+  "deploymentBlock": 74430170,
+  "deploymentTx": "0x6ddff68921e1414de1da795d71bb4ab8b0ed3328cd9eba33b42c128fd43aba51",
+  "deployer": "0x6941B361cF78896A0d753A9aDB5178a3d4fb90C0",
+  "timestamp": 1737919234000,
+  "cost": "0.002698618",
+  "gasUsed": 103793,
+  "features": [
+    "Ultra-minimal arbitrage contract",
+    "Statistics tracking",
+    "Owner-only execution",
+    "Backend integration ready",
+    "Phase 2 scanner compatible",
+    "Gas optimized deployment"
+  ],
+  "network": "Polygon Mainnet",
+  "networkId": 137,
+  "contractType": "UltraMinimalArbitrage",
+  "integrationReady": true
+}

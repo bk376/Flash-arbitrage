@@ -1,0 +1,12 @@
+{
+  "timestamp": "2025-07-27T17:42:28.281Z",
+  "network": "Base Sepolia",
+  "chainId": 84532,
+  "contractAddress": "0xb59C6112d62cd07C2E8B35920C737d24B0993520",
+  "explorerUrl": "https://sepolia.basescan.org/address/0xb59C6112d62cd07C2E8B35920C737d24B0993520",
+  "deployerAddress": "0x6941B361cF78896A0d753A9aDB5178a3d4fb90C0",
+  "deploymentTxHash": "0x1f4e5b69106d370d0701d5c7c5ff1e4cc08cd5742fe01383043c996628e6202f",
+  "opportunity": "HIGH",
+  "gasUsed": "~2000000",
+  "status": "SUCCESS"
+}

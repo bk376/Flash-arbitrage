@@ -1,0 +1,12 @@
+{
+  "timestamp": "2025-07-27T17:42:37.010Z",
+  "network": "Arbitrum Sepolia",
+  "chainId": 421614,
+  "contractAddress": "0x1E3fD4Af1181C84F587DB43a3E455f3359De2C58",
+  "explorerUrl": "https://sepolia.arbiscan.io/address/0x1E3fD4Af1181C84F587DB43a3E455f3359De2C58",
+  "deployerAddress": "0x6941B361cF78896A0d753A9aDB5178a3d4fb90C0",
+  "deploymentTxHash": "0x64217ed37f3260defe745abe1b73ef3b5c0edbb30c372b6fa83e073b6b492d45",
+  "opportunity": "HIGH",
+  "gasUsed": "~2000000",
+  "status": "SUCCESS"
+}

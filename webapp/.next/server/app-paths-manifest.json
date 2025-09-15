@@ -1,0 +1,8 @@
+{
+  "/not-found": "app/not-found.js",
+  "/page": "app/page.js",
+  "/services/arbitrage/page": "app/services/arbitrage/page.js",
+  "/api/dashboard/route": "app/api/dashboard/route.js",
+  "/services/liquidation/page": "app/services/liquidation/page.js",
+  "/ai-chat/page": "app/ai-chat/page.js"
+}

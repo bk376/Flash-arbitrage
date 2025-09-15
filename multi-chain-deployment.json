@@ -1,0 +1,20 @@
+{
+  "timestamp": "2025-07-27T11:11:21.513Z",
+  "totalDeployments": 0,
+  "successfulChains": [],
+  "failedChains": [
+    "base",
+    "arbitrumNova",
+    "zkSync",
+    "linea"
+  ],
+  "deployments": {},
+  "errors": {
+    "base": "Wallet setup failed: Insufficient ETH balance for deployment",
+    "arbitrumNova": "Wallet setup failed: Insufficient ETH balance for deployment",
+    "zkSync": "Chain validation failed: No flashloan providers",
+    "linea": "Chain validation failed: No flashloan providers"
+  },
+  "totalOpportunityScore": 0,
+  "expectedPerformanceIncrease": "-100%"
+}

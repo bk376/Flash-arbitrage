@@ -1,0 +1,30 @@
+{
+  "stats": {
+    "totalProfit": 0,
+    "totalTrades": 0,
+    "successfulTrades": 0,
+    "successRate": 0,
+    "walletBalance": {
+      "matic": 19.6,
+      "weth": 0.004021,
+      "usdc": 0
+    },
+    "currentOpportunities": 0,
+    "systemStatus": "scanning",
+    "aiProvider": "localLLM",
+    "aiSuccesses": 0,
+    "chainStats": {},
+    "lastUpdate": "2025-07-26T06:58:47.361Z"
+  },
+  "opportunities": [],
+  "recentActivity": [],
+  "aiInsights": {
+    "marketTiming": 5,
+    "recommendedThreshold": 8,
+    "bestChains": [
+      "polygon",
+      "base"
+    ],
+    "reasoning": "Initializing AI analysis..."
+  }
+}

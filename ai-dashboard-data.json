@@ -1,0 +1,62 @@
+{
+  "stats": {
+    "totalProfit": 0,
+    "totalTrades": 0,
+    "successfulTrades": 0,
+    "successRate": 0,
+    "walletBalance": {
+      "matic": 19.6,
+      "weth": 0.004021,
+      "usdc": 0
+    },
+    "currentOpportunities": 0,
+    "systemStatus": "online",
+    "aiProvider": "groq",
+    "aiSuccesses": 0,
+    "chainStats": {},
+    "lastUpdate": "2025-07-26T07:06:01.475Z"
+  },
+  "opportunities": [],
+  "recentActivity": [
+    {
+      "timestamp": "2025-07-26T07:06:01.475Z",
+      "type": "system",
+      "message": "🤖 Enhanced AI system online with groq"
+    },
+    {
+      "timestamp": "2025-07-26T05:54:36.776Z",
+      "type": "system",
+      "message": "🤖 Enhanced AI system online with Unified Platform"
+    },
+    {
+      "timestamp": "2025-07-26T05:47:02.881Z",
+      "type": "system",
+      "message": "🤖 Enhanced AI system online with groq"
+    },
+    {
+      "timestamp": "2025-07-26T05:39:32.794Z",
+      "type": "system",
+      "message": "🤖 Enhanced AI system online with groq"
+    },
+    {
+      "timestamp": "2025-07-26T05:26:11.967Z",
+      "type": "system",
+      "message": "🤖 Enhanced AI system online with groq"
+    },
+    {
+      "timestamp": "2025-07-26T05:18:45.622Z",
+      "type": "system",
+      "message": "🤖 Enhanced AI system online with localLLM"
+    }
+  ],
+  "aiInsights": {
+    "marketTiming": 4,
+    "recommendedThreshold": 1000,
+    "bestChains": [
+      "ETH",
+      "BSC"
+    ],
+    "reasoning": "The low gas price of 30 gwei indicates a relatively low network congestion, making it a good time to execute trades. However, the 0% success rate and recent failures indicate that the market is currently unpredictable. Therefore, I recommend setting a higher threshold of $1000 to ensure that the trade is profitable. ETH and BSC are the best chains to consider due to their relatively low gas prices and high liquidity.",
+    "lastAnalysis": "2025-07-26T07:06:01.475Z"
+  }
+}
