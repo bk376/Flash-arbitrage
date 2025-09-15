@@ -54,6 +54,7 @@ class FixedCloudArbitrageScanner {
     this.opportunities = [];
     this.retryCount = 0;
     this.lastHealthCheck = Date.now();
+    this.contract = null;
     
     this.stats = {
       totalScans: 0,
@@ -77,6 +78,33 @@ class FixedCloudArbitrageScanner {
   }
 
   /**
+   * Load deployed contract
+   */
+  async loadContract() {
+    try {
+      const fs = require('fs');
+      if (fs.existsSync('../deployment.json')) {
+        const deployment = JSON.parse(fs.readFileSync('../deployment.json', 'utf8'));
+        
+        // Load contract ABI
+        const contractArtifact = require('../artifacts/contracts/FlashloanArbitrage.sol/FlashloanArbitrage.json');
+        
+        this.contract = new ethers.Contract(
+          deployment.contractAddress,
+          contractArtifact.abi,
+          this.wallet
+        );
+        
+        console.log(`✅ Contract loaded: ${deployment.contractAddress}`);
+      } else {
+        console.log('⚠️ No deployment.json found. Deploy contract first.');
+      }
+    } catch (error) {
+      console.error('Failed to load contract:', error.message);
+    }
+  }
+
+  /**
    * Initialize fixed cloud scanner
    */
   async initialize() {
@@ -94,6 +122,9 @@ class FixedCloudArbitrageScanner {
       // Test RPC connection
       await this.provider.getBlockNumber();
       console.log('✅ RPC connection established');
+      
+      // Load contract
+      await this.loadContract();
       
       // Initialize price cache
       await this.updatePriceCache();
@@ -599,21 +630,51 @@ class FixedCloudArbitrageScanner {
       console.log(`🚀 Executing ${opportunity.pair} arbitrage...`);
       this.stats.executionsAttempted++;
       
-      // In a real implementation, you would:
-      // 1. Simulate the transaction first
-      // 2. Check slippage protection
-      // 3. Execute the flashloan arbitrage
-      // 4. Monitor for success
+      // Load contract if not already loaded
+      if (!this.contract) {
+        await this.loadContract();
+        if (!this.contract) {
+          console.log('❌ Contract not available for execution');
+          return;
+        }
+      }
       
-      // For now, simulate execution with cloud-optimized success rate
-      const success = Math.random() > 0.25; // 75% success rate for cloud
+      // Prepare arbitrage parameters
+      const arbParams = {
+        tokenA: opportunity.baseTokenAddress,
+        tokenB: opportunity.targetTokenAddress,
+        buyDEX: opportunity.buyRouter,
+        sellDEX: opportunity.sellRouter,
+        flashloanAmount: ethers.parseUnits(opportunity.flashloanAmount.toString(), 6),
+        minProfit: ethers.parseUnits((opportunity.profitUSD * 0.8).toString(), 6) // 20% slippage tolerance
+      };
       
-      if (success) {
+      console.log('📋 Transaction parameters:');
+      console.log(`   Flashloan: $${opportunity.flashloanAmount} USDC`);
+      console.log(`   Buy DEX: ${opportunity.buyDex}`);
+      console.log(`   Sell DEX: ${opportunity.sellDex}`);
+      console.log(`   Expected profit: $${opportunity.profitUSD.toFixed(2)}`);
+      
+      // Execute the transaction
+      const tx = await this.contract.executeArbitrage(arbParams, {
+        gasLimit: 300000,
+        maxFeePerGas: ethers.parseUnits('30', 'gwei'),
+        maxPriorityFeePerGas: ethers.parseUnits('2', 'gwei'),
+        type: 2 // EIP-1559 transaction type
+      });
+      
+      console.log(`⏳ Transaction sent: ${tx.hash}`);
+      console.log('⌛ Waiting for confirmation...');
+      
+      const receipt = await tx.wait();
+      
+      if (receipt.status === 1) {
         this.stats.successfulExecutions++;
         this.stats.totalProfitUSD += opportunity.profitUSD;
-        console.log(`✅ Arbitrage executed! Profit: $${opportunity.profitUSD.toFixed(3)}`);
+        console.log(`✅ Arbitrage executed successfully! Profit: $${opportunity.profitUSD.toFixed(3)}`);
+        console.log(`   Gas used: ${receipt.gasUsed.toString()}`);
       } else {
-        console.log(`❌ Execution failed (simulated)`);
+        console.log('❌ Transaction failed');
       }
       
     } catch (error) {
